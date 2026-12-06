@@ -304,16 +304,16 @@ button { font: inherit; color: inherit; }
 /* slideshow */
 .shots { display: grid; grid-template-columns: 1fr; width: min(100%, 440px, 66svh); aspect-ratio: 3 / 4; background: #fff; padding: 8px; gap: 0; }
 .shots .reel { position: relative; overflow: hidden; width: 100%; height: 100%; }
-.shots figure { position: absolute; inset: 0; padding: 0; background: none; opacity: 0; animation: slideshow 15s linear infinite; }
+.shots figure { position: absolute; inset: 0; padding: 0; background: none; opacity: 0; animation: slideshow 10s linear infinite; }
 .shots figure:nth-child(1) { animation-delay: -1.2s; }
 .shots figure:nth-child(2) { animation-delay: 3.8s; }
 .shots figure:nth-child(3) { animation-delay: 8.8s; }
-.shots img { height: 100%; aspect-ratio: auto; animation: zoom 15s ease-out infinite; animation-delay: inherit; }
+.shots img { height: 100%; aspect-ratio: auto; animation: zoom 10s ease-out infinite; animation-delay: inherit; }
 .shots figure:nth-child(3) img { transform-origin: 65% 35%; }
 .shots figure:nth-child(1) img { transform-origin: 50% 55%; }
-@keyframes slideshow { 0% { opacity: 0; } 8% { opacity: 1; } 33.33% { opacity: 1; } 41.33%, 100% { opacity: 0; } }
-@keyframes zoom { 0% { transform: scale(1); } 41.33%, 100% { transform: scale(1.12); } }
-@media (prefers-reduced-motion: reduce) { .shots figure, .shots img { animation-duration: 30s; } .shots img { animation-name: none; } }
+@keyframes slideshow { 0% { opacity: 0; } 8% { opacity: 1; } 50% { opacity: 1; } 58%, 100% { opacity: 0; } }
+@keyframes zoom { 0% { transform: scale(1); } 58%, 100% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .shots figure, .shots img { animation-duration: 20s; } .shots img { animation-name: none; } }
 </style>
 
 <main>
@@ -390,7 +390,6 @@ button { font: inherit; color: inherit; }
       <div class="shots"><div class="reel">
         <figure><img src="photos/embrace.jpg" alt="Arbin embracing Anndriya outdoors"></figure>
         <figure><img src="photos/surprise.jpg" alt="Arbin holding a bouquet behind his back as Anndriya waits at the door"></figure>
-        <figure><img src="photos/laugh.jpg" alt="Arbin and Anndriya laughing together with a bouquet"></figure>
       </div></div>
     </div>
   </section>
