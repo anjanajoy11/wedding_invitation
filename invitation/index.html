@@ -14,16 +14,17 @@
   --font-caps: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif;
   --font-thin: "Antonio", "Bebas Neue", "Arial Narrow", sans-serif;
   --font-amp: "Ibarra Real Nova", Georgia, serif;
-  --W: min(80vw, calc((100vh - 210px) * 0.71), 420px);
+  --W: min(72vw, calc((100vh - 210px) * 0.71), 420px);
   --Wopen: min(calc(100vw - 12px), calc((100vh - 110px) * 0.7102));
   color-scheme: light;
 }
 @supports (height: 100svh) {
-  :root { --W: min(80vw, calc((100svh - 210px) * 0.71), 420px); --Wopen: min(calc(100vw - 12px), calc((100svh - 110px) * 0.7102)); }
+  :root { --W: min(72vw, calc((100svh - 210px) * 0.71), 420px); --Wopen: min(calc(100vw - 12px), calc((100svh - 110px) * 0.7102)); }
 }
 * { box-sizing: border-box; }
 html.locked, html.locked body { overflow: hidden; }
 body {
+  margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-caps);
@@ -46,7 +47,7 @@ button { font: inherit; color: inherit; }
   padding-block: 40px 28px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  overflow: clip;
+  overflow: clip; overflow-clip-margin: 80px;
   position: relative;
   transition: padding .9s ease;
   background: radial-gradient(120% 80% at 50% 38%, #f7f7f5 0%, var(--paper) 62%, #e4e4e1 100%);
@@ -95,7 +96,9 @@ button { font: inherit; color: inherit; }
   border: solid #000;
   border-width: 2.1cqw 2.34cqw 2.42cqw 2.34cqw;
   pointer-events: none;
+  opacity: 0; transition: opacity .6s ease;
 }
+.stage.full .frame { opacity: 1; }
 .t {
   position: absolute;
   white-space: nowrap;
@@ -220,7 +223,7 @@ button { font: inherit; color: inherit; }
 .opening .tap, .open .tap, .done .tap { display: none; }
 
 /* captions under the card */
-.under { height: 44px; display: grid; place-items: center; flex: none; margin-top: 18px; }
+.under { text-align: center; height: 44px; display: grid; place-items: center; flex: none; margin-top: 18px; }
 .hint {
   margin: 0; font-size: 19px; letter-spacing: .3em; padding-left: .3em; color: var(--ink);
   animation: breathe 2.6s ease-in-out infinite;
@@ -394,7 +397,6 @@ html:not(.js) .intro { display: none; }
 
   <section class="photos" id="photos" aria-label="Photos of Arbin and Anndriya">
     <figure><img class="bg" src="../photos/embrace.jpg" alt="" aria-hidden="true"><img src="../photos/embrace.jpg" alt="Arbin embracing Anndriya outdoors"></figure>
-    <figure><img class="bg" src="../photos/laugh.jpg" alt="" aria-hidden="true"><img src="../photos/laugh.jpg" alt="Arbin and Anndriya laughing together with a bouquet"></figure>
     <figure><img class="bg" src="../photos/touch.jpg" alt="" aria-hidden="true"><img src="../photos/touch.jpg" alt="Arbin touching Anndriya's hair as she smiles up at him"></figure>
     <figure><img class="bg" src="../photos/glance.jpg" alt="" aria-hidden="true"><img src="../photos/glance.jpg" alt="Anndriya glancing back at Arbin"></figure>
   </section>
