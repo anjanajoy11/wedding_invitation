@@ -244,6 +244,7 @@ button { font: inherit; color: inherit; }
 .intro img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: introZoom 7s ease-out both; transform-origin: 50% 62%; }
 .intro img.bg, .photos img.bg { object-fit: cover; filter: blur(26px) brightness(.6); transform: scale(1.2); animation: none; }
 .intro span { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 12px calc(30px + env(safe-area-inset-bottom, 0px)); font-size: 19px; letter-spacing: .3em; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.7)); animation: breathe 2.6s ease-in-out infinite; }
+.intro.wait { display: none; }
 .intro.leave { opacity: 0; visibility: hidden; }
 @keyframes introZoom { from { opacity: 0; transform: scale(1.12); } 25% { opacity: 1; } to { opacity: 1; transform: none; } }
 html:not(.js) .intro { display: none; }
@@ -317,7 +318,7 @@ html:not(.js) .intro { display: none; }
 </style>
 
 <main>
-  <button class="intro" id="intro" type="button" aria-label="Continue to the invitation">
+  <button class="intro wait" id="intro" type="button" aria-label="Continue to the letter">
     <img class="bg" src="../photos/surprise.jpg" alt="" aria-hidden="true">
     <img src="../photos/surprise.jpg" alt="Arbin holding a bouquet behind his back as Anndriya waits at the door">
     <span>TAP TO CONTINUE</span>
@@ -430,7 +431,6 @@ html:not(.js) .intro { display: none; }
   function t(ms) { return reduce ? 0 : ms; }
 
   var intro = document.getElementById('intro');
-  intro.addEventListener('click', function () { intro.classList.add('leave'); });
 
   var shots = document.querySelectorAll('.photos figure');
   var seq = null, idx = 0;
@@ -488,11 +488,17 @@ html:not(.js) .intro { display: none; }
     stage.classList.add('opening', 'untie');                              // loosen the bow
     setTimeout(function () { stage.classList.add('gone'); }, t(520));    // ribbon is pulled free
     setTimeout(function () { stage.classList.add('open'); }, t(1050));   // cover swings open
-    setTimeout(function () { stage.classList.add('full'); spread(); }, t(2000));   // the letter fills the screen
-    setTimeout(function () { stage.classList.add('read'); }, t(2300));   // the letter writes itself in
-    setTimeout(function () { state = 'open'; root.classList.remove('locked'); stage.classList.add('done'); }, t(3300));
-    setTimeout(function () { cue.classList.add('show'); }, t(2300 + 4900));
+    setTimeout(function () { intro.classList.remove('wait'); state = 'photo'; }, t(2000));   // the first photo appears
   }
+  intro.addEventListener('click', function () {
+    if (state !== 'photo') return;
+    state = 'opening2';
+    intro.classList.add('leave');
+    stage.classList.add('full'); spread();                                // the letter fills the screen
+    setTimeout(function () { stage.classList.add('read'); }, t(300));     // the letter writes itself in
+    setTimeout(function () { state = 'open'; root.classList.remove('locked'); stage.classList.add('done'); }, t(1300));
+    setTimeout(function () { cue.classList.add('show'); }, t(300 + 4900));
+  });
   openBtn.addEventListener('click', openInvite);
 
   cue.addEventListener('click', function () {
