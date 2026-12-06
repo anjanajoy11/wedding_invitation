@@ -254,8 +254,7 @@ html:not(.js) .intro { display: none; }
 .photos { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: #050506; }
 .photos figure { position: absolute; inset: 0; margin: 0; overflow: hidden; }
 .photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.js .photos figure { clip-path: inset(0 100% 0 0); opacity: 0; transition: clip-path 1.4s cubic-bezier(.7,0,.2,1), opacity .6s ease; }
-.js .photos figure:nth-child(even) { clip-path: inset(0 0 0 100%); }
+.js .photos figure { clip-path: inset(0 0 0 100%); opacity: 0; transition: clip-path 1.4s cubic-bezier(.7,0,.2,1), opacity .6s ease; }
 .js .photos figure.show { clip-path: inset(0); opacity: 1; }
 .js .photos figure.show img:not(.bg) { animation: drift 6s ease-out both; }
 @keyframes drift { from { transform: scale(1.12); } to { transform: none; } }
